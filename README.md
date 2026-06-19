@@ -1,73 +1,56 @@
-# React + TypeScript + Vite
+# Kidrove Workshop - Camp Registration Portal
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A complete, responsive full-stack web application built for the Kidrove project. This application allows parents or users to safely submit summer camp registration enquiries through a validated frontend form, captures the data through an Express API server, and instantly routes the user to a secure live data-dashboard view.
 
-Currently, two official plugins are available:
+## 🚀 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Dynamic Landing Page:** Features highly polished, responsive sections detailing camp outcomes, details, and an interactive FAQ accordion.
+- **Client-Side Validation:** Custom form verification built using React + TypeScript ensuring clean name inputs, true email syntax patterns, and strict 10-digit phone number validation.
+- **Robust Express API:** Custom backend architecture running server-side validation to filter bad payload inputs on port 5005.
+- **In-Memory Server Storage:** Real-time persistence array capturing incoming entries securely.
+- **Instant Client State Routing:** Zero-package conditional React routing that smoothly displays submitted live server records in a clean table view right after submission.
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Tech Stack
 
-## Expanding the ESLint configuration
+**Frontend:**
+- React 19
+- TypeScript
+- Tailwind CSS v4
+- Vite
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+**Backend:**
+- Node.js
+- Express.js
+- Nodemon (Development Auto-refresh)
+- CORS Middleware
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 💻 Local Setup Instructions
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+To run this project locally on your machine, follow these simple steps:
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 1. Structure Check
+Ensure your folders are structured like this in the repository:
+```text
+kidrove-project/
+├── backend/
+├── frontend/
+└── README.md
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### 2. Run the Backend Server
+Navigate to the backend folder, install dependencies, and start the development engine:
+```bash
+cd backend
+npm install
+npm run dev
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Run the Frontend Client
+Open a second terminal window, navigate to the frontend folder, install dependencies, and launch the Vite client:
+
+Bash
+cd frontend
+npm install
+npm run dev
